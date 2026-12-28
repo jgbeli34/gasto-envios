@@ -1,284 +1,124 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Tareas de contacto y negocios</title>
+<html lang="es"><head><meta charset="utf-8"><title>Masivos por campaña</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141312);--ink:light-dark(#141312,#f6f3f0);--mut:light-dark(#5f5a55,#b3aca5);--line:light-dark(#dedad6,#3a3734);--or:light-dark(#ea5b0c,#f4701f);--ok:light-dark(#3aa866,#4cc07c);--no:light-dark(#b3151c,#d8433f);--sd:light-dark(#b9b3ad,#67615c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141312);--ink:light-dark(#141312,#f6f3f0);--mut:light-dark(#5f5a55,#b3aca5);--line:light-dark(#dedad6,#3a3734);--or:light-dark(#ea5b0c,#f4701f);--mail:light-dark(#1d1b1a,#e9e4df);--soft:light-dark(#fdf0e7,#2a1c12);--top:#141312}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
 header{background:var(--or);color:#141312;padding:26px 0 28px}
 header small{font-size:14px;font-weight:700;display:block;margin-bottom:8px}
-h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;margin:0 0 20px;font-weight:800;max-width:26ch;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0 0 20px;font-weight:800;max-width:21ch;text-wrap:balance}
 .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.k b{display:block;font-size:clamp(21px,2.5vw,31px);line-height:1.15;font-weight:800}.k span{font-size:14px}
+.k b{display:block;font-size:clamp(21px,2.5vw,31px);line-height:1.15;font-weight:800}
+.k span{font-size:14px;font-weight:500}
 section{padding:30px 0;border-bottom:1px solid var(--line)}
 h2{font-size:23px;line-height:1.2;margin:0 0 4px;font-weight:800}
-p{margin:0 0 14px;color:var(--mut);max-width:76ch;font-size:15px}
-.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+p{margin:0 0 14px;color:var(--mut);max-width:72ch;font-size:15px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
 label{font-size:14px;font-weight:700;display:block}
 input,select{width:100%;height:44px;margin-top:4px;font:500 16px Archivo,Arial,sans-serif;padding:0 10px;border:1px solid var(--mut);border-radius:4px;background:var(--bg);color:var(--ink)}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
-button{height:44px;padding:0 16px;font:700 15px Archivo,Arial,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg{display:flex;flex-wrap:wrap;margin:10px 0}.seg button{margin:0 -1px -1px 0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0}.lg i,.r i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.seg{display:flex;gap:0;flex-wrap:wrap;margin:10px 0}
+.seg button{height:44px;padding:0 16px;font:700 15px Archivo,Arial,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-right:-1px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .ch{position:relative}svg{display:block;width:100%;height:320px}svg text{font:500 13px Archivo,Arial,sans-serif;fill:var(--mut)}
-#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:8px 11px;border-radius:4px;display:none;white-space:nowrap;z-index:2}
-.b{display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:12px;align-items:center;padding:3px 0;font-size:15px}
-.b>span{line-height:1.25;overflow-wrap:anywhere}.b small{color:var(--mut);font-size:13px;display:block}
-.t{position:relative;height:24px;margin-right:78px}.t i{position:absolute;inset:3px auto 3px 0;border-radius:0 4px 4px 0}
-.t b{position:absolute;top:0;white-space:nowrap;padding-left:8px;line-height:24px;font-size:14px}.t u{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink)}
-.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.c3 h3{margin:0;font-size:17px}.c3 b.n{font-size:30px;font-weight:800;line-height:1.2;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:8px 11px;border-radius:4px;display:none;white-space:nowrap;z-index:2}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.c3 h3{margin:0;font-size:17px}.c3 b.n{font-size:30px;font-weight:800;line-height:1.2;display:block}
 .c3 dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;font-size:15px}.c3 dt,.c3 dd{margin:0;padding:5px 0;border-top:1px solid var(--line)}.c3 dd{text-align:right;font-weight:700}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:14px}
-th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{padding:0}
-th button{border:0;background:none;padding:0 8px;width:100%;text-align:inherit;font-size:14px;white-space:nowrap}
-th:first-child,td:first-child,th:last-child,td:last-child,th:nth-child(2),td:nth-child(2){text-align:left}td.name{white-space:normal;min-width:200px}
-tfoot td{font-weight:800;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+tr.p td{color:var(--mut)}.f{display:flex;flex-wrap:wrap;gap:0 24px}tr.y td{background:var(--soft)}tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 ul{margin:8px 0 0;padding-left:20px;max-width:80ch}li{margin-bottom:8px;font-size:15px}
-@media(max-width:820px){.k,.g{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:13px}td{padding:7px 6px}.scroll .name{position:sticky;left:0;min-width:36vw;width:36vw;background:var(--bg)}.b{grid-template-columns:1fr;gap:0;padding:6px 0}}
+@media(max-width:820px){.k{grid-template-columns:1fr 1fr}.g{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+th button{all:unset;cursor:pointer;font-weight:700}th button:focus-visible{outline:3px solid var(--or)}th button[data-on]{color:var(--or)}
+#tc td:nth-child(2),#tc th:nth-child(2){text-align:left;white-space:normal;min-width:190px}#tc th{vertical-align:bottom;white-space:normal}#tc td:last-child,#tc th:last-child{text-align:right}
+#tt td:last-child,#tt th:last-child{text-align:right}
 </style></head><body>
 <header><div class="w"><small id="up"></small><h1 id="h"></h1><div class="k" id="k"></div></div></header>
 <main class="w">
-<section><div class="g"><label>Día<select id="fd"></select></label><label>Coordinador<select id="fc"></select></label><label>Resultado<select id="fr"><option value="">Todos</option><option>Cumple</option><option>Bajo mínimo</option><option>Sin dato</option></select></label><label>Buscar tarea<input id="fq" type="search" placeholder="Nombre o número"></label></div>
-<p id="pr" style="margin:14px 0 0" aria-live="polite"></p></section>
-<section><h2 id="ct"></h2><p>Toca un día para filtrar todo el tablero. Tócalo otra vez para volver al mes.</p>
-<div class="seg" id="sd"><button data-v="pc" aria-pressed="true">% de contacto</button><button data-v="n" aria-pressed="false">Tareas</button><button data-v="cl" aria-pressed="false">Clientes</button><button data-v="ng" aria-pressed="false">Negocios</button></div>
-<div class="lg" id="lg"></div><div class="ch"><svg id="sv" role="img" aria-label="Gráfica por día. Los valores están en la tabla de detalle."></svg><div id="tip"></div></div></section>
-<section><h2 id="bt"></h2><p id="bp"></p>
-<div class="seg" id="sb"><button data-v="pc" aria-pressed="true">% de contacto</button><button data-v="ci" aria-pressed="false">% de cierre</button><button data-v="ng" aria-pressed="false">Negocios</button><button data-v="ct" aria-pressed="false">Contactos</button></div>
-<div class="lg"><span><i style="background:var(--ok)"></i>Cumple el umbral de contacto</span><span><i style="background:var(--no)"></i>Bajo mínimo</span></div>
-<div id="bb"></div><button id="bm" style="margin-top:10px"></button></section>
-<section><h2 id="yt"></h2><p id="yp"></p><div class="c3" id="yc"></div></section>
-<section><h2>Resultado por coordinador</h2><p>El archivo no trae esta columna: se toma del nombre de la tarea. Compáralos en un mismo día, porque no todos tienen resultado los mismos días.</p><div class="c3" id="cc"></div></section>
-<section><h2 id="dt"></h2><p>Toca un encabezado para ordenar. Una raya significa que el archivo no trae el dato, no que sea cero.</p><div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div><button id="tm"></button></section>
-<section style="border:0"><h2>Cómo leer las cifras</h2><ul id="nt"></ul></section>
+<section><div class="g"><label>Mes<select id="mes"></select></label><label>Tipo de base<select id="ti"></select></label><label>Canal<select id="ca"><option value="">SMS y correo</option><option value="s">SMS</option><option value="e">Correo</option></select></label><label>Día<select id="di"></select></label></div>
+<p id="pr" style="margin:14px 0 0"></p></section>
+<section><h2 id="ct"></h2>
+<div class="seg" id="seg"><button data-v="dia" aria-pressed="true">Gasto por día</button><button data-v="acu" aria-pressed="false">Acumulado</button><button data-v="can" aria-pressed="false">Cantidad por día</button></div>
+<div class="lg" id="lg"></div><div class="ch"><svg id="sv" role="img" aria-label="Gráfica diaria. Los valores están en la tabla del final."></svg><div id="tip"></div></div></section>
+<section><h2 id="cn"></h2><p id="cs"></p><div class="c3" id="c3"></div></section>
+<section><h2>Gasto y resultado por tipo de base</h2><p>Contacto efectivo y negociaciones que se registraron después del envío. Un cliente cuenta una vez en cada campaña que recibió.</p>
+<div class="scroll"><table id="tt"><thead><tr><th>Tipo de base</th><th>Gasto</th><th>Clientes</th><th>Contacto efectivo</th><th>Negociaciones</th><th>Gasto por negociación</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2 id="cc"></h2><p>Toca el título de una columna para ordenar. La ventana son los días en que se midió la respuesta: compara solo campañas con la misma ventana.</p>
+<div class="g" style="margin-bottom:12px"><label>Buscar base<input id="q" type="search" placeholder="Nombre de la base"></label></div>
+<div class="scroll"><table id="tc"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+<section><h2 id="dt"></h2><div class="scroll"><table><thead><tr><th>Día</th><th>SMS</th><th>Correos</th><th>Gasto</th><th>Dato</th></tr></thead><tbody id="td"></tbody><tfoot id="tf"></tfoot></table></div></section>
+<section style="border:0"><h2>De dónde sale cada número</h2><ul>
+<li><b>Fuente:</b> hojas de resumen del consolidado de resultados de masivos. Si una campaña está en las dos hojas, se toma una sola vez, con la medición de más días.</li>
+<li><b>Gasto:</b> envíos que registró Sigma por su tarifa fija: SMS $3 y correo $1.</li>
+<li><b>Envíos repetidos:</b> cuando Sigma suma en una campaña los envíos de otra con nombre parecido, se descuentan para no contarlos dos veces.</li>
+<li><b>Proyección:</b> cada día hábil por cargar toma el gasto del mes dividido entre los días hábiles transcurridos. No cuenta domingos, festivos ni días no laborados; el gasto de los sábados sí entra en el promedio.</li></ul></section>
 </main>
 <script>{
-// D.t = [id, tarea, día, clientes, contactos, negocios, coordinador, umbral]; null = sin dato
-const D={"corte":"2026-12-28 12:02","t":[[693,"Jessika Piloto Incumplidos","2026-12-01",138,63,15,"Jessika",8],
-[694,"Piloto Jessika General Cierre Express Cont Dir","2026-12-01",1316,582,59,"Jessika",8],
-[695,"Piloto Jessika General Cierre Express Cont Tri","2026-12-01",4426,737,86,"Jessika",8],
-[696,"Piloto Jessika General Cierre Express Cont Sem","2026-12-01",2700,431,69,"Jessika",8],
-[697,"Jessika Bogota Cierre Express Cont Dir","2026-12-01",1238,602,48,"Jessika",8],
-[698,"Jessika Bogota Cierre Express Cont Tri Sem Ult Anio","2026-12-01",3351,624,64,"Jessika",8],
-[699,"Jjessika Consolidado Cierre Express Cont Dir","2026-12-01",1607,586,48,"Jessika",8],
-[700,"Jjessika Consolidado Cierre Express Cont Tri Sem","2026-12-01",2831,441,43,"Jessika",8],
-[701,"Jjessika Consolidado Cierre Express Cont Ult Anio His","2026-12-01",5758,285,44,"Jessika",8],
-[702,"Jessika Enfoque A. M.","2026-12-01",793,131,8,"Jessika",8],
-[703,"Jessika Enfoque L. G.","2026-12-01",778,118,8,"Jessika",8],
-[704,"Jessika Enfoque L. A.","2026-12-01",787,128,4,"Jessika",8],
-[705,"Jessika Enfoque M. R.","2026-12-01",777,112,6,"Jessika",8],
-[706,"Jessika Enfoque Y. O.","2026-12-01",780,94,4,"Jessika",8],
-[707,"Jessika Enfoque Bolsa","2026-12-01",4162,93,8,"Jessika",8],
-[708,"Yofana Base Cont Dir","2026-12-01",2165,832,80,"Yofana",8],
-[709,"Yofana Base Cont Tri Sem","2026-12-01",4423,586,66,"Yofana",8],
-[710,"Yofana Base Cont Ult Anio","2026-12-01",3835,260,49,"Yofana",8],
-[711,"Yofana Crecere Cont Dir","2026-12-01",478,211,34,"Yofana",8],
-[712,"Yofana Crecere Cont Tri","2026-12-01",2422,396,96,"Yofana",8],
-[713,"A. S.","2026-12-02",902,null,null,"Sin coordinador",8],
-[714,"Bolsa General","2026-12-02",127863,null,null,"Sin coordinador",8],
-[715,"Montos Bajos","2026-12-02",902,null,null,"Sin coordinador",8],
-[716,"Yofana Garantias Barrido","2026-12-02",9342,null,null,"Yofana",8],
-[717,"Jessika Nubank 03 Saldos Medios","2026-12-02",991,null,null,"Jessika",8],
-[718,"Jessika Nubank 03 Bolsa General","2026-12-02",30317,null,null,"Jessika",8],
-[719,"Gar Contacto Dir","2026-12-03",9138,null,null,"Sin coordinador",8],
-[721,"Bolsa General Sin Gestion Carterizada","2026-12-04",23806,null,null,"Sin coordinador",8],
-[722,"Garantias Sin Gestion General Predictivo","2026-12-04",9116,null,null,"Sin coordinador",8],
-[725,"Yofana Bolsa Saldos Altos","2026-12-07",7917,null,null,"Yofana",8],
-[726,"Yofana Bolsa Saldos Medios","2026-12-07",17762,null,null,"Yofana",8],
-[727,"Yofana Tramo Alto Bolsa","2026-12-09",7918,null,null,"Yofana",8],
-[728,"Yofana Tramo Medio Bolsa","2026-12-09",17764,null,null,"Yofana",8],
-[729,"Jessika Saldos Bajos Carterizado","2026-12-10",9814,null,null,"Jessika",8],
-[732,"Jessika Saldos Bajos Bolsa","2026-12-10",18866,null,null,"Jessika",8],
-[733,"Base Carterizada","2026-12-10",14048,null,null,"Sin coordinador",8],
-[734,"Jessika NU Saldos Medios Altos","2026-12-10",10023,null,null,"Jessika",8],
-[735,"Jessika NU Saldos Bajos","2026-12-10",20256,null,null,"Jessika",8],
-[736,"Yofana Bolsa Saldos Altos","2026-12-10",7918,null,null,"Yofana",8],
-[737,"Yofana Bolsa Saldos Medios","2026-12-10",17767,null,null,"Yofana",8],
-[738,"Yofana Garantias Bolsa","2026-12-10",6687,null,null,"Yofana",8],
-[739,"Yofana Garantias Carterizado","2026-12-10",2436,null,null,"Yofana",8],
-[740,"Contacto Sin Acuerdo","2026-12-10",2713,null,null,"Sin coordinador",8],
-[741,"Reparto Personalizado","2026-12-11",23774,null,null,"Sin coordinador",8],
-[742,"En Bolsa","2026-12-11",29999,null,null,"Sin coordinador",8],
-[743,"Personalizado","2026-12-11",31886,null,null,"Sin coordinador",8],
-[744,"Logros Garantias","2026-12-11",8999,null,null,"Sin coordinador",8],
-[746,"Garantias","2026-12-11",9677,null,null,"Sin coordinador",8],
-[748,"Bolsa","2026-12-11",7977,null,null,"Sin coordinador",8],
-[751,"Bolsa","2026-12-14",22152,null,null,"Sin coordinador",8],
-[752,"En Bolsa","2026-12-14",31124,null,null,"Sin coordinador",8],
-[753,"Saldo Bajos NU Personalizado","2026-12-14",12388,null,null,"Sin coordinador",8],
-[754,"Saldos Bajos NU Bolsa","2026-12-14",31124,null,null,"Sin coordinador",8],
-[755,"Cedulas Montos Altos 35","2026-12-14",9920,null,null,"Sin coordinador",8],
-[756,"Cedulas Saldos Medios 36","2026-12-14",22469,null,null,"Sin coordinador",8],
-[757,"Personalizado Saldos Medios Altos Jess","2026-12-14",2368,null,null,"Jessika",8],
-[758,"Bolsa Saldos Medios Altos Jess","2026-12-14",9999,null,null,"Jessika",8],
-[760,"Personalizado Saldos Medios Altos Jess Ok","2026-12-14",2355,null,null,"Jessika",8],
-[761,"Cedulas Personalizado Saldos Medios Altos Vf","2026-12-14",2341,null,null,"Sin coordinador",8],
-[762,"Cedulas Bolsa Saldos Medios Altos Vf","2026-12-14",9999,null,null,"Sin coordinador",8],
-[763,"Predictivo Personalizado Saldos Bajos Ca Ok","2026-12-14",9657,null,null,"Sin coordinador",8],
-[764,"Bolsa Montos Altos Mt","2026-12-15",602,null,null,"Sin coordinador",8],
-[765,"Carterizada Saldos Altos Mt","2026-12-15",1999,null,null,"Sin coordinador",8],
-[766,"Contacto Positivo Bolsa Montos Medios Mt","2026-12-15",1331,null,null,"Sin coordinador",8],
-[767,"Contacto Positivo Saldos Medios Carteriz","2026-12-15",4730,null,null,"Sin coordinador",8],
-[768,"Carterizado Saldos Medios Mt","2026-12-16",4738,null,null,"Sin coordinador",8],
-[769,"Bolsa Montos Altos Mt","2026-12-16",7905,null,null,"Sin coordinador",8],
-[770,"Carterizado Montos Altos","2026-12-16",2001,null,null,"Sin coordinador",8],
-[771,"Saldos Medios Bolsa Mt","2026-12-16",17722,null,null,"Sin coordinador",8],
-[774,"Predictivo Garantias Bolsa","2026-12-16",8226,null,null,"Sin coordinador",8],
-[775,"Predictivo Medios Altos NU","2026-12-16",2287,null,null,"Sin coordinador",8],
-[776,"Pedictivos Saldos Bajos Carol","2026-12-16",9644,null,null,"Sin coordinador",8],
-[777,"Predictivo Saldos Bajos Personalizado NU","2026-12-16",12308,null,null,"Sin coordinador",8],
-[778,"Bolsa Saldos Medios Bajos NU","2026-12-16",9998,null,null,"Sin coordinador",8],
-[779,"Bolsa Saldos Bajos NU","2026-12-16",31076,null,null,"Sin coordinador",8],
-[780,"Cierre Express Saldos Medios Altos Nubank","2026-12-17",2597,null,null,"Sin coordinador",8],
-[781,"Yofana Saldos Medios","2026-12-17",503,null,null,"Yofana",8],
-[782,"Yofana Saldos Altos","2026-12-17",217,null,null,"Yofana",8],
-[783,"Yofana Garantias","2026-12-17",138,null,null,"Yofana",8],
-[784,"Estrategia Cierre Express Saldos Bajos C","2026-12-17",9636,null,null,"Sin coordinador",8],
-[785,"Estrategia Cierre Express Saldos Bajos","2026-12-17",12294,null,null,"Sin coordinador",8],
-[787,"Bolsa Saldos Altos Mt","2026-12-17",7849,null,null,"Sin coordinador",8],
-[788,"Carterizada Montos Altos Mt","2026-12-17",1835,null,null,"Sin coordinador",8],
-[789,"Carterizada Montos Medios Mt","2026-12-17",4346,null,null,"Sin coordinador",8],
-[790,"Bolsa Saldos Medios Mt","2026-12-17",17561,null,null,"Sin coordinador",8],
-[791,"Predictivo Carol Saldos Bajos Normal","2026-12-17",1,null,null,"Sin coordinador",8],
-[792,"Logros Bolsa Saldos Medios Altos NU","2026-12-17",9997,null,null,"Sin coordinador",8],
-[794,"Logros Predictivos Personalizado Saldos Medios Altos NU","2026-12-17",16,null,null,"Sin coordinador",8],
-[795,"Jessika NU Saldos Medios Altos Personalizado","2026-12-17",2244,null,null,"Jessika",8],
-[796,"Logros Predictivo Saldos Bajos NU Personalizado 17 Diciem","2026-12-17",12247,null,null,"Sin coordinador",8],
-[797,"Logros Predictivo Carol Saldos Bajos Normal","2026-12-17",9177,null,null,"Sin coordinador",8],
-[798,"Logros Saldos Bajos Bolsa NU 17 Dic","2026-12-17",30963,null,null,"Sin coordinador",8],
-[799,"Vigentes","2026-12-17",35,null,null,"Sin coordinador",8],
-[802,"Vigentes Proyectados Incumplidos","2026-12-18",488,null,null,"Sin coordinador",8],
-[803,"Logros Montos Altos Carterizado Mt","2026-12-18",2001,null,null,"Sin coordinador",8],
-[804,"Logros Carterizado Montos Medios Mt","2026-12-18",4715,null,null,"Sin coordinador",8],
-[805,"Logros Bolsa Saldos Medios Mt","2026-12-18",4583,null,null,"Sin coordinador",8],
-[806,"Logros Bolsa Montos Altos Mt","2026-12-18",2263,null,null,"Sin coordinador",8],
-[811,"Logros Montos Medios Carterizados Mt","2026-12-19",4703,null,null,"Sin coordinador",8],
-[812,"Logros Predictivo Carol Saldos Bajos","2026-12-19",9413,null,null,"Sin coordinador",8],
-[813,"Logros Predicitvo Saldos Bajos NU","2026-12-19",12186,null,null,"Sin coordinador",8],
-[814,"Logros Predicitvo Medios Altos NU","2026-12-19",2241,null,null,"Sin coordinador",8],
-[815,"Logros Montos Medios Bolsa Mt","2026-12-19",2591,null,null,"Sin coordinador",8],
-[816,"Logros Montos Altos Bolsa Mt","2026-12-19",1142,null,null,"Sin coordinador",8],
-[817,"Logros Carterizado Montos Altos","2026-12-19",1992,null,null,"Sin coordinador",8],
-[818,"Logros Bolsa Saldos Medios Altos NU","2026-12-21",9994,null,null,"Sin coordinador",8],
-[819,"Logros Bolsa Saldos Bajos NU 21 Diciembre","2026-12-21",30943,null,null,"Sin coordinador",8],
-[820,"Logros Saldos Altos Carterizado Mt Predictivo","2026-12-21",1564,null,null,"Sin coordinador",8],
-[821,"Logros Saldos Medios Bolsa Mt Predictivo","2026-12-21",979,null,null,"Sin coordinador",8],
-[822,"Logros Saldos Medios Bolsa Predictivo Mt","2026-12-21",1726,null,null,"Sin coordinador",8],
-[823,"Logros Saldos Medios Carterizados Predictivo Mt","2026-12-21",4214,null,null,"Sin coordinador",8],
-[824,"Logros Predictivo Garantias -datos Nuevos","2026-12-21",1033,null,null,"Sin coordinador",8],
-[825,"Logros Predictivo Garantias Pendiente","2026-12-21",770,null,null,"Sin coordinador",8],
-[827,"Logros Predictivo Personalizado Medios Altos NU","2026-12-22",2261,null,null,"Sin coordinador",8],
-[828,"Logros Predictivo Saldos Bajos NU","2026-12-22",12219,null,null,"Sin coordinador",8],
-[829,"Logros Predictivo Personalizado Saldos Bajos Carol","2026-12-22",9532,null,null,"Sin coordinador",8],
-[830,"Logros Predictivo Carterizado Montos Altos Mt","2026-12-22",1563,null,null,"Sin coordinador",8],
-[831,"Logros Predictivo Saldos Medios Bolsa","2026-12-22",17749,null,null,"Sin coordinador",8],
-[832,"Logros Predictivo Carterizado Medios Mt","2026-12-22",4212,null,null,"Sin coordinador",8],
-[833,"Logros Predictivo Montos Altos Bolsa Mt","2026-12-22",8087,null,null,"Sin coordinador",8],
-[834,"Yofana Saldos Altos","2026-12-22",384,null,null,"Yofana",8],
-[836,"Yofana Saldos Medios","2026-12-22",1283,null,null,"Yofana",8],
-[837,"Yofana Saldos Altos Bolsa","2026-12-22",6552,null,null,"Yofana",8],
-[838,"Yofana Saldos Medios Bolsa","2026-12-22",14272,null,null,"Yofana",8],
-[839,"Yofana Saldos Altos Bolsa 2","2026-12-22",6552,null,null,"Yofana",8],
-[840,"Jessika Prioridad Alta Nubank Ii","2026-12-23",267,null,null,"Jessika",8],
-[843,"Logros Personalizada NU Saldos Medios Altos","2026-12-23",2227,null,null,"Sin coordinador",8],
-[844,"Logros Predictivo Saldos Bajos Carol","2026-12-23",9494,null,null,"Sin coordinador",8],
-[845,"Logros Predictivo Saldos Bajos NU","2026-12-23",12167,null,null,"Sin coordinador",8],
-[846,"Yofana Garantias Numeros Nuevos","2026-12-23",1666,null,null,"Yofana",8],
-[847,"Jessika Primer Foco Nubank Ii","2026-12-24",252,41,7,"Jessika",8],
-[848,"Logros Predictivo Montos Medios Bolsa Mt","2026-12-24",1702,24,0,"Sin coordinador",8],
-[849,"Logros Predictivo Montos Altos Bolsa Mt","2026-12-24",965,12,0,"Sin coordinador",8],
-[850,"Logros Predictivo Carterizado Montos Altos Mt","2026-12-24",1174,18,0,"Sin coordinador",8],
-[851,"Logros Predictivo Carterizado Montos Medios Mt","2026-12-24",4187,85,0,"Sin coordinador",8],
-[852,"Logros Saldos Medios Altos Bolsa","2026-12-24",1280,45,3,"Sin coordinador",8],
-[853,"Jessika Personalizado NU Altos Medios","2026-12-24",1274,17,0,"Jessika",8],
-[854,"Jessika Saldos Bajos Base","2026-12-24",9472,112,7,"Jessika",8],
-[855,"Logros Predictivo Personalizado Nu1 Saldos Medios Altos","2026-12-28",1275,14,0,"Sin coordinador",8],
-[856,"Logros Bolsa Medios Altos Nu1","2026-12-28",1285,12,2,"Sin coordinador",8],
-[857,"Jessika Nubank Ii Segundo Foco","2026-12-28",2853,56,0,"Jessika",8],
-[858,"Logros Predictivo Personalizado Saldos Bajos Carol","2026-12-28",9464,50,3,"Sin coordinador",8],
-[859,"Logros Bolsa Saldos Bajos Nu1","2026-12-28",7850,9,1,"Sin coordinador",8],
-[860,"Logros Predictivo Personalizado Saldos Bajos Nu1","2026-12-28",4303,14,1,"Sin coordinador",8]]};
-const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),n=x=>x==null?'–':Math.round(x).toLocaleString('es-CO'),p=x=>x==null?'–':x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+'\u00a0%';
-const NM=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],mes=f=>NM[+f.slice(5,7)-1],fe=f=>+f.slice(8)+' de '+mes(f),HOY=D.corte.slice(0,10);
-const T=D.t.map(([id,t,d,cl,ct,ng,co,um])=>({id,t,d,cl,ct,ng,co,um,pc:ct==null?null:ct/cl*100,ci:ct?ng/ct*100:null,r:ct==null?'Sin dato':ct/cl*100>=um?'Cumple':'Bajo mínimo'}));
-const DS=[...new Set(T.map(x=>x.d))].sort(),CO=['Jessika','Yofana','Sin coordinador'],UM=T[0].um,COL={Cumple:'ok','Bajo mínimo':'no','Sin dato':'sd'},MES=mes(DS[0]);
-const S={sd:'pc',sb:'pc',o:'d',a:1,bm:0,tm:0};
-$('fd').innerHTML='<option value="">Todo el mes</option>'+DS.map(d=>`<option value="${d}">${fe(d)}${T.some(x=>x.d==d&&x.ct!=null)?'':' (sin resultado)'}</option>`).join('');
-$('fc').innerHTML='<option value="">Todos</option>'+CO.map(c=>`<option>${c}</option>`).join('');
-$('up').textContent=`Datos del ${+DS[0].slice(8)} al ${fe(DS.at(-1))} de ${HOY.slice(0,4)}. Archivo recibido el ${+HOY.slice(8)} de ${mes(HOY)} a las ${D.corte.slice(11)}`;
-const agg=X=>{const M=X.filter(x=>x.ct!=null),s=(A,k)=>A.reduce((a,x)=>a+x[k],0),o={n:X.length,m:M.length,cl:s(X,'cl'),mc:s(M,'cl'),ct:s(M,'ct'),ng:s(M,'ng'),ok:M.filter(x=>x.r=='Cumple').length};o.pc=o.m?o.ct/o.mc*100:null;o.ci=o.ct?o.ng/o.ct*100:null;return o};
-const tar=q=>n(q)+(q==1?' tarea':' tareas');
+const D={"act":"2026-12-28 15:00","k":["v","cl","cs","ce","sms","em","ent","ap","clic","gp","con","neg"],"f":[["2026-12-01","Incumplidos","Incumplidos",15,589,586,574,586,542,518,149,7,501,134,20],["2026-12-03","Incumplidos","Incumplidos",15,46,46,45,46,40,38,12,1,43,31,2],["2026-12-03","Personalizado","Personalizado",15,29427,0,29427,0,27731,25836,3166,22,9549,2034,157],["2026-12-03","Proyectados","Proyectados",15,71,70,71,70,69,64,24,2,65,48,0],["2026-12-03","Vigentes","Vigentes",15,17,17,16,17,16,13,5,0,14,9,0],["2026-12-04","Incumplidos","Incumplidos",15,42,42,40,42,37,35,6,0,39,28,2],["2026-12-04","Personalizado","Personalizado",15,70760,17439,70611,17438,67364,62530,7876,118,25041,4984,563],["2026-12-04","Proyectados","Proyectados",15,75,75,73,75,71,63,26,6,68,45,1],["2026-12-04","Vigentes","Vigentes",15,14,14,14,14,14,14,4,1,12,10,1],["2026-12-07","Incumplidos","Incumplidos",15,83,83,80,83,75,71,28,1,64,46,4],["2026-12-07","Personalizado","Personalizado",15,101995,101995,0,41404,0,0,0,0,33298,7180,848],["2026-12-07","Proyectados","Proyectados",15,25,24,25,24,22,22,7,2,24,18,0],["2026-12-07","Vigentes","Vigentes",15,11,11,11,11,11,9,3,1,8,4,0],["2026-12-09","Incumplidos","Incumplidos",15,76,76,73,76,70,63,18,0,60,42,4],["2026-12-09","Personalizado","Personalizado",15,102617,5178,100325,178,111930,103478,18136,295,32331,7242,897],["2026-12-09","Proyectados","Proyectados",15,54,54,51,54,49,44,18,3,45,30,0],["2026-12-09","Vigentes","Vigentes",15,20,20,20,20,19,18,6,0,16,14,0],["2026-12-10","Incumplidos","Incumplidos",15,94,94,92,0,86,78,20,1,76,50,3],["2026-12-10","Personalizado","Personalizado",15,4821,0,4821,0,4434,4082,789,18,1304,258,37],["2026-12-10","Vigentes","Vigentes",15,40,40,38,0,37,31,9,2,32,23,0],["2026-12-11","Incumplidos","Incumplidos",7,94,94,91,94,86,76,14,1,65,40,3],["2026-12-11","MASIVOS SALDOS MEDIOS","Campañas especiales",7,21936,21936,0,21934,0,0,0,0,3684,984,62],["2026-12-11","Personalizado","Personalizado",7,78423,78423,0,78419,0,0,0,0,12968,3241,358],["2026-12-11","Proyectados","Proyectados",7,21,21,21,21,20,20,10,2,20,14,0],["2026-12-11","Vigentes","Vigentes",7,31,31,30,31,29,28,9,3,23,17,0],["2026-12-12","Acercamiento Bogota","Campañas especiales",15,13038,0,13038,0,12331,11347,1609,23,925,207,50],["2026-12-12","Campana descuento Paga 45","Campañas especiales",15,46479,0,46479,0,44570,41100,6904,99,12513,3283,403],["2026-12-12","Incumplidos","Incumplidos",15,143,143,138,143,130,120,31,2,113,74,3],["2026-12-12","MASIVOS SALDOS MEDIOS Y ALTOS","Campañas especiales",15,29060,0,29060,0,27373,25396,4958,74,6607,1652,110],["2026-12-12","Proyectados","Proyectados",15,29,29,29,29,27,24,12,2,29,24,0],["2026-12-12","Vigentes","Vigentes",15,16,16,16,16,16,15,8,2,15,15,0],["2026-12-14","GARANTIAS","Campañas especiales",7,7843,7843,0,7842,0,0,0,0,1245,255,25],["2026-12-14","Incumplidos","Incumplidos",7,132,132,127,132,119,110,27,1,88,49,2],["2026-12-14","Personalizado","Personalizado",7,58222,58222,0,58219,0,0,0,0,11160,3011,290],["2026-12-14","Proyectados","Proyectados",7,297,294,293,294,286,274,110,12,273,185,1],["2026-12-14","SMS SALDOS MEDIOS","Campañas especiales",7,21922,21922,0,21920,0,0,0,0,3487,991,69],["2026-12-14","Vigentes","Vigentes",7,19,19,19,19,18,16,8,2,17,15,0],["2026-12-15","CRECERE","Campañas especiales",7,6526,0,6526,0,6042,5454,378,8,256,57,18],["2026-12-15","Campana EMAIL PRIMA NAVIDAD PERSONALIZADO","Campañas especiales",7,23218,0,23218,0,22354,20577,2647,94,8140,2150,218],["2026-12-15","Campana acercamiento Bogota","Campañas especiales",7,12190,0,12190,0,11558,10647,1037,16,665,151,39],["2026-12-15","Campana de acercamiento","Campañas especiales",7,9316,9316,0,9316,0,0,0,0,257,66,12],["2026-12-15","EMAIL PRIMA NAVIDAD BOLSA","Campañas especiales",7,31274,0,31274,0,29970,27618,3056,47,2349,465,60],["2026-12-15","GARANTIAS","Campañas especiales",7,7083,0,7083,0,6485,5694,664,23,1078,239,24],["2026-12-15","Incumplidos","Incumplidos",7,123,122,120,122,113,104,33,1,84,46,1],["2026-12-15","MONTOS ALTOS YPR","Campañas especiales",7,8697,0,8697,0,8161,7613,1025,17,1304,411,14],["2026-12-15","Masivos Jessika Bolsa paga el 45 de capital","Campañas especiales",7,40642,40642,0,40641,0,0,0,0,3038,592,91],["2026-12-15","Masivos Jessika personalizado por asesor paga 45 de capital","Campañas especiales",7,24581,24581,0,24577,0,0,0,0,8607,2284,224],["2026-12-15","Proyectados","Proyectados",7,150,148,146,148,140,133,48,6,138,98,0],["2026-12-15","SALDOS MEDIOS YPR","Campañas especiales",7,4028,0,4028,0,3851,3580,486,10,1897,561,28],["2026-12-15","SALDOS MEDIOS YPR BOLSA","Campañas especiales",7,16457,0,16457,0,15471,14315,1537,17,1339,285,26],["2026-12-15","Vigentes","Vigentes",7,193,191,189,301,185,173,68,9,143,91,1],["2026-12-16","Incumplidos","Incumplidos",7,238,237,235,237,225,214,72,6,175,88,1],["2026-12-16","Personalizado","Personalizado",7,109872,109872,0,109865,0,0,0,0,17608,4208,375],["2026-12-16","Proyectados","Proyectados",7,96,96,91,96,85,83,35,2,88,60,0],["2026-12-16","Vigentes","Vigentes",7,113,111,112,111,109,103,39,6,91,60,0],["2026-12-17","Incumplidos","Incumplidos",3,277,275,274,275,265,249,73,4,143,48,1],["2026-12-17","Proyectados","Proyectados",3,98,97,95,97,88,84,32,5,79,48,0],["2026-12-17","Vigentes","Vigentes",3,38,38,36,38,34,32,11,3,14,10,0],["2026-12-18","Incumplidos","Incumplidos",3,296,294,292,294,0,0,0,0,152,53,0],["2026-12-18","Personalizado","Personalizado",3,102331,101962,97246,58866,73848,68142,9208,88,5026,1317,105],["2026-12-18","Proyectados","Proyectados",3,104,103,100,103,0,0,0,0,53,27,0],["2026-12-18","Vigentes","Vigentes",3,78,76,74,76,71,69,30,5,56,39,0],["2026-12-19","Personalizado","Personalizado",3,5585,5585,0,5584,0,0,0,0,668,181,11],["2026-12-19","Proyectados","Proyectados",3,132,132,0,132,0,0,0,0,109,68,1],["2026-12-19","Vigentes","Vigentes",3,38,38,0,38,0,0,0,0,28,12,0],["2026-12-21","Incumplidos","Incumplidos",1,295,295,0,295,0,0,0,0,123,14,0],["2026-12-21","Proyectados","Proyectados",1,78,78,0,78,0,0,0,0,44,25,0],["2026-12-21","Vigentes","Vigentes",1,123,123,0,200,0,0,0,0,68,28,0],["2026-12-22","Incumplidos","Incumplidos",1,409,409,0,409,0,0,0,0,166,45,1],["2026-12-22","Personalizado","Personalizado",1,22032,22032,0,22030,0,0,0,0,1601,375,38],["2026-12-22","Proyectados","Proyectados",1,100,100,0,100,0,0,0,0,38,12,0],["2026-12-22","Vigentes","Vigentes",1,69,69,0,126,0,0,0,0,47,29,0],["2026-12-23","Incumplidos","Incumplidos",30,546,543,520,543,499,495,11,2,347,103,0],["2026-12-23","Personalizado","Personalizado",30,52014,52009,19733,31052,18976,18755,227,1,3907,981,64],["2026-12-23","Proyectados","Proyectados",30,272,269,257,269,245,240,8,0,216,110,0],["2026-12-23","Vigentes","Vigentes",30,66,65,45,65,43,43,1,0,51,28,0]]},TS=3,TE=1;
+const LIBRES=new Set(['2026-12-08','2026-12-25','2027-01-01','2027-01-04','2027-01-11','2027-03-22','2027-03-25','2027-03-26','2027-05-01','2027-05-10','2027-05-31','2027-06-07','2027-07-05','2027-07-20','2027-08-07','2027-08-16','2027-10-18','2027-11-01','2027-11-15','2027-12-08','2027-12-25']);
+const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('es-CO'),m=x=>'$'+n(x),pc=(a,b)=>b?(a/b*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'\u00a0%':'';
+const X=D.f.map(r=>{const o={d:r[0],c:r[1],t:r[2]};D.k.forEach((k,i)=>o[k]=r[i+3]);return o}),ULT=X.map(r=>r.d).sort().at(-1);
+const NM=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],nom=k=>NM[+k.slice(5,7)-1],may=s=>s[0].toUpperCase()+s.slice(1),dia=f=>new Date(f+'T12:00').getDay();
+const MS=[...new Set(X.map(r=>r.d.slice(0,7)))].sort(),TI=['Personalizado','Campañas especiales','Incumplidos','Proyectados','Vigentes'].filter(t=>X.some(r=>r.t==t));
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),op=(v,t)=>`<option value="${v}">${t}</option>`;
+let v='dia',or='g',asc=false;
+$('mes').innerHTML=[...MS].reverse().map(k=>op(k,may(nom(k))+' '+k.slice(0,4))).join('');
+$('ti').innerHTML=op('','Todas')+TI.map(t=>op(t,t)).join('');
+$('up').textContent=`Envíos cargados hasta el ${+ULT.slice(8)} de ${nom(ULT)} de ${ULT.slice(0,4)}`;
+const S=(R,k)=>R.reduce((a,r)=>a+r[k],0),habil=f=>dia(f)%6&&!LIBRES.has(f);
+const dias=k=>{const[y,q]=k.split('-').map(Number),z=new Date(y,q,0).getDate();return Array.from({length:z},(_,i)=>k+'-'+String(i+1).padStart(2,'0'))};
 function draw(){
- const fd=$('fd').value,fc=$('fc').value,fr=$('fr').value,q=$('fq').value.trim().toLowerCase();
- const B=T.filter(x=>(!fc||x.co==fc)&&(!fr||x.r==fr)&&(!q||x.t.toLowerCase().includes(q)||String(x.id)==q)),X=B.filter(x=>!fd||x.d==fd),A=agg(X);
- const md=DS.filter(d=>X.some(x=>x.d==d&&x.ct!=null)),ce=md.filter(d=>d!=HOY),dp=d=>agg(X.filter(x=>x.d==d)).pc,wh=fc?fc+': ':'',c0=wh?'el contacto':'El contacto';
- $('h').textContent=!A.n?'No hay tareas con esos filtros':!A.m?`${wh}${wh?'n':'N'}inguna de estas tareas tiene resultado medido`:ce.length>1?`${wh}${c0} pasó de ${p(dp(ce[0]))} el ${fe(ce[0])} a ${p(dp(ce.at(-1)))} el ${+ce.at(-1).slice(8)}`:`${wh}${c0} fue de ${p(A.pc)}${md.length==1?' el '+fe(md[0]):''}${md.length==1&&md[0]==HOY?', con el día en curso':''}`;
- $('k').innerHTML=[[p(A.pc),`de contacto: ${n(A.m?A.ct:null)} de ${n(A.m?A.mc:null)} clientes medidos. Umbral: ${n(UM)}\u00a0%`],[n(A.m?A.ng:null),`negocios, ${p(A.ci)} de cierre sobre los contactados`],[`${n(A.ok)} de ${n(A.m)}`,'tareas medidas cumplen el umbral'],[`${n(A.n-A.m)} de ${n(A.n)}`,'tareas están sin dato de contacto ni negocios']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('pr').textContent=`${tar(A.n)} en pantalla, ${n(A.m)} con resultado.`+(X.some(x=>x.d==HOY)?` El ${fe(HOY)} está en curso: sus cifras pueden subir.`:'');
- days(B,fd);bars(X);proy(fc);
- $('cc').innerHTML=CO.map(c=>{const a=agg(X.filter(x=>x.co==c));return `<div><h3>${c=='Sin coordinador'?'Sin coordinador en el nombre':c}</h3><b class="n">${p(a.pc)}</b><span style="color:var(--mut);font-size:15px">de contacto</span><dl>`+[['Tareas',n(a.n)],['Con resultado',n(a.m)],['Cumplen el umbral',a.m?n(a.ok):'–'],['Contactos',a.m?n(a.ct):'–'],['Negocios',a.m?n(a.ng):'–'],['% de cierre',p(a.ci)]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+'</dl></div>'}).join('');
- table(X,A,fd);
+ const k=$('mes').value,ti=$('ti').value,ca=$('ca').value,di=$('di').value,fin=k==MS.at(-1)?ULT:k+'-31';
+ const Q=X.filter(r=>r.d.slice(0,7)==k&&(!ti||r.t==ti)).map(r=>({...r,sms:ca=='e'?0:r.sms,em:ca=='s'?0:r.em})).map(r=>({...r,g:r.sms*TS+r.em*TE})).filter(r=>!ca||(ca=='s'?r.cs:r.ce)>0);
+ const DS=dias(k),hh=DS.filter(f=>f<=fin&&habil(f)).length||1,fa=DS.filter(f=>f>fin&&habil(f)),rs=S(Q,'sms')/hh,re=S(Q,'em')/hh;
+ const A=DS.filter(f=>f<=fin).map(f=>{const q=Q.filter(r=>r.d==f);return{f,a:S(q,'sms'),b:S(q,'em'),y:0,q:q.length}}).filter(d=>d.q||habil(d.f)),R=[...A,...fa.map(f=>({f,a:rs,b:re,y:1}))];
+ const G=d=>d.a*TS+d.b*TE,go=S(Q,'g'),P=R.reduce((a,d)=>a+G(d),0),ab=fa.length>0,Nk=nom(k),ng=S(Q,'neg'),pr=[ti,ca=='s'?'SMS':ca=='e'?'Correo':''].filter(Boolean).join(', ');
+ $('h').textContent=(pr?pr+': ':'')+`${pr?Nk:may(Nk)} ${ab?'cerraría':'cerró'} en ${m(P)} de gasto en masivos`;
+ $('k').innerHTML=[[m(go),`gastado hasta el ${+fin.slice(8)>DS.length?DS.length:+fin.slice(8)} de ${Nk}`],[m(go/hh),'por día hábil'],[ca=='e'?n(S(Q,'em')):n(S(Q,'sms')),ca=='e'?'correos enviados':'SMS enviados'],ca?[n(Q.length),'campañas']:[n(S(Q,'em')),'correos enviados']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('pr').textContent=(ab?`Quedan ${fa.length} días hábiles de ${Nk} por cargar, proyectados a ${m(rs*TS+re*TE)} cada uno.`:'Mes cerrado: no quedan días por proyectar.')+' El día solo filtra la tabla de campañas.';
+ $('ct').textContent={dia:`Gasto por día de ${Nk}, en pesos`,acu:`Gasto acumulado de ${Nk}, en pesos`,can:`Envíos por día de ${Nk}`}[v];
+ $('lg').innerHTML=v=='acu'?`<span><i style="background:var(--or)"></i>Gasto acumulado${ab?' (punteado: proyectado)':''}</span>`:'<span><i style="background:var(--or)"></i>SMS</span><span><i style="background:var(--mail)"></i>Correo</span>'+(ab?'<span>Más claro: proyectado</span>':'');
+ chart(R,k,G);
+ const dl=L=>'<dl>'+L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>',E=S(Q,'em'),M=S(Q,'sms'),en=S(Q,'ent');
+ $('cn').textContent=`Cuánto se envió por canal en ${Nk}`;$('cs').textContent=`${Q.length} campañas hasta el ${+ULT.slice(8)} de ${nom(ULT)}.`;if(!ab)$('cs').textContent=`${Q.length} campañas en el mes.`;
+ $('c3').innerHTML=(ca=='e'?'':`<div><h3>SMS</h3><b class="n">${n(M)}</b>`+dl([['Gasto a la fecha',m(M*TS)],['Envíos al cierre',n(M+rs*fa.length)],['Gasto al cierre',m((M+rs*fa.length)*TS)]])+'</div>')+(ca=='s'?'':`<div><h3>Correo</h3><b class="n">${n(E)}</b>`+dl([['Gasto a la fecha',m(E*TE)],['Envíos al cierre',n(E+re*fa.length)],['Gasto al cierre',m((E+re*fa.length)*TE)]])+`</div><div><h3>Qué pasó con los correos</h3><b class="n">${pc(S(Q,'ap'),en)||'0\u00a0%'}</b>`+dl([['Aperturas, sobre los entregados',n(S(Q,'ap'))],['Entregados',n(en)+' ('+pc(en,E)+')'],['Clics',n(S(Q,'clic'))]])+'</div>');
+ const TT=TI.map(t=>{const q=Q.filter(r=>r.t==t);return{t,q,g:S(q,'g')}}).filter(x=>x.q.length).sort((a,b)=>b.g-a.g);
+ $('tb').innerHTML=TT.map(x=>{const c=S(x.q,'cl'),e=S(x.q,'con'),g=S(x.q,'neg');return`<tr><td>${x.t}</td><td>${m(x.g)}</td><td>${n(c)}</td><td>${n(e)} (${pc(e,c)})</td><td>${n(g)}</td><td>${g?m(x.g/g):''}</td></tr>`}).join('');
+ const s=$('q').value.trim().toLowerCase(),C=Q.filter(r=>(!di||r.d==di)&&(!s||r.c.toLowerCase().includes(s))),H=[['d','Día'],['c','Base enviada'],['cl','Clientes'],['sms','SMS'],['em','Correos'],['g','Gasto'],['ap','Aperturas'],['con','Contacto efectivo'],['neg','Negocia\u00adciones'],['v','Ventana (días)']];
+ C.sort((a,b)=>{const p=a[or],q=b[or],z=typeof p=='string'?p.localeCompare(q):p-q;return(asc?z:-z)||b.g-a.g});
+ $('cc').textContent='Campañas '+(di?`del ${+di.slice(8)} de ${Nk}`:'de '+Nk)+`: ${C.length}`;
+ $('tc').tHead.innerHTML='<tr>'+H.map(([a,b])=>`<th${or==a?` aria-sort="${asc?'ascending':'descending'}"`:''}><button data-k="${a}"${or==a?' data-on':''}>${b}${or==a?(asc?' ▲':' ▼'):''}</button></th>`).join('')+'</tr>';
+ $('tc').tBodies[0].innerHTML=C.map(r=>`<tr><td>${+r.d.slice(8)} ${Nk.slice(0,3)}</td><td>${esc(r.c)}</td><td>${n(r.cl)}</td><td>${n(r.sms)}</td><td>${n(r.em)}</td><td>${m(r.g)}</td><td>${r.ent?pc(r.ap,r.ent):''}</td><td>${n(r.con)} (${pc(r.con,r.cl)})</td><td>${n(r.neg)}</td><td>${r.v}</td></tr>`).join('')||'<tr><td colspan="10">Ninguna campaña coincide con los filtros.</td></tr>';
+ $('tc').tFoot.innerHTML=C.length?`<tr><td>Total</td><td></td><td>${n(S(C,'cl'))}</td><td>${n(S(C,'sms'))}</td><td>${n(S(C,'em'))}</td><td>${m(S(C,'g'))}</td><td>${pc(S(C,'ap'),S(C,'ent'))}</td><td>${n(S(C,'con'))}</td><td>${n(S(C,'neg'))}</td><td></td></tr>`:'';
+ $('dt').textContent='Detalle por día de '+Nk;
+ $('td').innerHTML=R.map(d=>`<tr class="${d.y?'y':''}"><td>${+d.f.slice(8)} ${Nk.slice(0,3)}</td><td>${n(d.a)}</td><td>${n(d.b)}</td><td>${m(G(d))}</td><td>${d.y?'Proyectado':d.q?'Cargado':'Sin campañas'}</td></tr>`).join('');
+ $('tf').innerHTML=`<tr><td>Cierre</td><td>${n(R.reduce((a,d)=>a+d.a,0))}</td><td>${n(R.reduce((a,d)=>a+d.b,0))}</td><td>${m(P)}</td><td></td></tr>`;
 }
-// Días hábiles que faltan del mes: sin sábados, domingos, festivos ni días no laborados
-const LIBRES=new Set(['2026-12-08','2026-12-25','2026-12-26','2027-01-01','2027-01-04','2027-01-11','2027-03-22','2027-03-25','2027-03-26','2027-05-10','2027-05-31','2027-06-07','2027-07-05','2027-07-20','2027-08-16','2027-10-18','2027-11-01','2027-11-15','2027-12-08']);
-const sem=f=>new Date(f+'T12:00').getDay(),hab=f=>sem(f)%6&&!LIBRES.has(f);
-function proy(fc){
- const X=T.filter(x=>!fc||x.co==fc),ul=DS.at(-1),[y,m]=ul.split('-').map(Number),fin=new Date(y,m,0).getDate(),F=[];
- for(let d=+ul.slice(8)+1;d<=fin;d++){const f=ul.slice(0,8)+String(d).padStart(2,'0');if(hab(f))F.push(f)}
- const H=DS.filter(d=>d!=HOY&&hab(d)),s=(A,k)=>A.reduce((a,x)=>a+x[k],0),HX=X.filter(x=>H.includes(x.d)),q=s(HX,'cl')/(H.length||1),tq=HX.length/(H.length||1),cl=s(X,'cl');
- $('yt').textContent=`${fc?fc+': '+mes(ul):mes(ul)[0].toUpperCase()+mes(ul).slice(1)} cerraría con ${n(cl+q*F.length)} clientes cargados al marcador`;
- $('yp').textContent=F.length?`Cada uno de los ${F.length} días hábiles que faltan toma el promedio de los ${H.length} días hábiles con tareas ya cerrados. Solo cambia con el filtro de coordinador.`:'No quedan días hábiles por proyectar.';
- $('yc').innerHTML=[['Cargados a la fecha',cl,[['Tareas',X.length],['Días con tareas',new Set(X.map(x=>x.d)).size]]],['Promedio por día hábil',q,[['Tareas por día hábil',tq,1],['Días hábiles usados',H.length]]],['Proyección al cierre',cl+q*F.length,[['Clientes por cargar',q*F.length],['Tareas al cierre',X.length+tq*F.length]]]].map(([t,v,L])=>`<div><h3>${t}</h3><b class="n">${n(v)}</b><dl>`+L.map(([k,x,c])=>`<dt>${k}</dt><dd>${c?x.toLocaleString('es-CO',{maximumFractionDigits:1}):n(x)}</dd>`).join('')+'</dl></div>').join('');
-}
-function days(B,fd){
- const v=S.sd,sv=$('sv'),W=sv.clientWidth,H=320,L=58,BT=28,N=DS.length,bw=(W-L)/N,w=Math.min(38,bw*.68),G=DS.map(d=>{const x=B.filter(y=>y.d==d);return{d,a:agg(x),x}}),st=v=='n'||v=='cl';
- const val=g=>v=='n'?g.a.n:v=='cl'?g.a.cl:g.a.m?g.a[v]:null,mx=Math.max(v=='pc'?UM*1.25:1,...G.map(g=>val(g)||0));
- const raw=mx/4,pw=10**Math.floor(Math.log10(raw)),s=Math.max(v=='pc'?.5:1,[1,2,2.5,5,10].map(x=>x*pw).find(x=>x>=raw)),top=Math.ceil(mx/s)*s,y=t=>H-BT-(H-BT-20)*t/top;let o='';
- for(let t=0;t<=top+1e-6;t+=s)o+=`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${v=='pc'?t.toLocaleString('es-CO')+' %':n(t)}</text>`;
- G.forEach((g,i)=>{const cx=L+bw*i+bw/2,l=cx-w/2,t=val(g);let z='';
-  if(st){let a=0;for(const r of['Cumple','Bajo mínimo','Sin dato']){const R=g.x.filter(x=>x.r==r),q=v=='n'?R.length:R.reduce((c,x)=>c+x.cl,0);if(q){const h=y(a)-y(a+q);z+=`<rect x="${l}" y="${y(a+q)}" width="${w}" height="${Math.max(1,h-(a?2:0))}" fill="var(--${COL[r]})"/>`;a+=q}}}
-  else if(t==null)z=g.a.n?`<rect x="${l}" y="${y(0)-5}" width="${w}" height="5" fill="var(--sd)"/>`:'';
-  else z=`<rect x="${l}" y="${y(t)}" width="${w}" height="${Math.max(1,y(0)-y(t))}" rx="3" fill="var(--or)"/>`;
-  if(t!=null&&t>0&&(W>820||!st&&bw>26))z+=`<text x="${cx}" y="${y(t)-6}" text-anchor="middle" style="fill:var(--ink);font-weight:700${st?';font-size:13px':''}">${v=='pc'?t.toLocaleString('es-CO',{maximumFractionDigits:1}):v=='cl'?n(t/1000)+' mil':n(t)}</text>`;
-  o+=`<g opacity="${fd&&fd!=g.d?.3:1}">${z}</g>`+(W>640||i%3==0?`<text x="${cx}" y="${H-8}" text-anchor="middle">${+g.d.slice(8)}</text>`:'')});
- if(v=='pc')o+=`<line x1="${L}" x2="${W}" y1="${y(UM)}" y2="${y(UM)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5"/>`;
- sv.innerHTML=o;sv.style.cursor='pointer';
- $('ct').textContent={pc:'% de contacto por día frente al umbral',n:'Tareas por día según su resultado',cl:'Clientes cargados por día según el resultado de la tarea',ng:'Negocios por día'}[v];
- const li=(c,t)=>`<span><i style="background:var(--${c})"></i>${t}</span>`;
- $('lg').innerHTML=st?li('ok','Cumple')+li('no','Bajo mínimo')+li('sd','Sin dato'):li('or',v=='pc'?'% de contacto':'Negocios')+li('sd','Día sin dato')+(v=='pc'?`<span>Línea punteada: umbral de ${n(UM)}\u00a0%</span>`:'');
- const at=ev=>{const i=Math.floor((ev.clientX-sv.getBoundingClientRect().left-L)/bw);return i>=0&&i<N?i:-1};
- sv.onpointermove=ev=>{const i=at(ev),t=$('tip');if(i<0){t.style.display='none';return}const g=G[i],a=g.a;t.innerHTML=`<b>${fe(g.d)}${g.d==HOY?' (en curso)':''}</b><br>${tar(a.n)}, ${n(a.cl)} clientes<br>`+(a.m?`Contacto: ${p(a.pc)} (${n(a.ct)})<br>Negocios: ${n(a.ng)} (${p(a.ci)} de cierre)<br>Cumplen: ${a.ok} de ${a.m}`:'Sin dato de contacto ni negocios');t.style.display='block';t.style.left=Math.max(0,Math.min(W-t.offsetWidth,L+bw*i+bw/2-t.offsetWidth/2))+'px'};
+function axis(W,H,mx,L,B,f){let s=1;const raw=mx/4,p=10**Math.floor(Math.log10(raw||1));s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)||1;const top=Math.max(s,Math.ceil(mx/s)*s);let o='';for(let t=0;t<=top+1e-6;t+=s){const y=H-B-(H-B-14)*t/top;o+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${f(t)}</text>`}return[o,t=>H-B-(H-B-14)*t/top]}
+function chart(R,k,G){
+ const sv=$('sv'),W=sv.clientWidth,H=320,L=72,B=28,N=R.length,bw=(W-L)/N,px=i=>L+bw*i+bw/2,lab=(d,i)=>(W>640||i%3==0)?`<text x="${px(i)}" y="${H-8}" text-anchor="middle">${+d.f.slice(8)}</text>`:'';let o='',a=0;const p=R.map(d=>a+=G(d));
+ if(v=='acu'){const[g,y]=axis(W,H,Math.max(1,...p),L,B,n),j=R.findIndex(d=>d.y),e=j<0?N:j,ln=(q,s,x='')=>`<polyline fill="none" stroke="var(--or)" stroke-width="3" ${x} points="${q.map((t,i)=>px(i+s)+','+y(t))}"/>`;
+  o=g+ln(p.slice(0,e),0)+(j<1?'':ln(p.slice(e-1),e-1,'stroke-dasharray="3 6"'))+R.map(lab).join('')}
+ else{const c=v=='can',f=d=>c?[d.a,d.b]:[d.a*TS,d.b*TE],[g,y]=axis(W,H,Math.max(1,...R.map(d=>f(d)[0]+f(d)[1])),L,B,n),w=Math.min(34,bw*.68);
+  o=g+R.map((d,i)=>{const[s,e]=f(d),l=px(i)-w/2,h1=y(0)-y(s),h2=y(0)-y(e);return`<g opacity="${d.y?.42:1}"><rect x="${l}" y="${y(s)}" width="${w}" height="${h1}" fill="var(--or)"/><rect x="${l}" y="${y(s)-h2-(h1>3&&h2>1?2:0)}" width="${w}" height="${h2}" rx="${h2>6?3:0}" fill="var(--mail)"/></g>`+lab(d,i)}).join('')}
+ sv.innerHTML=o;
+ sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-L)/bw),t=$('tip'),d=R[i];if(!d||i<0){t.style.display='none';return}
+  t.innerHTML=`<b>${+d.f.slice(8)} de ${nom(k)}${d.y?', proyectado':''}</b><br>SMS: ${n(d.a)} · ${m(d.a*TS)}<br>Correo: ${n(d.b)} · ${m(d.b*TE)}<br>Gasto: ${m(G(d))}<br>Acumulado: ${m(p[i])}`;
+  t.style.display='block';t.style.top='10px';t.style.left=Math.max(0,Math.min(W-t.offsetWidth,px(i)-t.offsetWidth/2))+'px'};
  sv.onpointerleave=()=>$('tip').style.display='none';
- sv.onclick=ev=>{const i=at(ev);if(i<0)return;$('fd').value=$('fd').value==DS[i]?'':DS[i];draw()};
 }
-function bars(X){
- const v=S.sb,M=X.filter(x=>x[v]!=null).sort((a,b)=>b[v]-a[v]),mx=Math.max(v=='pc'?UM*1.25:1,...M.map(x=>x[v])),f=v=='pc'||v=='ci'?p:n,R=S.bm?M:M.slice(0,12);
- $('bt').textContent={pc:'% de contacto por tarea',ci:'% de cierre por tarea',ng:'Negocios por tarea',ct:'Contactos por tarea'}[v];
- $('bp').textContent=M.length?`De mayor a menor, solo tareas con resultado.${v=='pc'?` La línea punteada es el umbral de ${n(UM)}\u00a0%.`:v=='ci'?' El cierre es negocios sobre contactos: con pocos contactos cambia mucho.':''}`:'Ninguna tarea con estos filtros tiene resultado.';
- $('bb').innerHTML=R.map(x=>`<div class="b"><span>${e(x.t)}<small>${fe(x.d)}, ${n(x.ct)} contactos de ${n(x.cl)}</small></span><div class="t"><i style="width:${x[v]/mx*100}%;background:var(--${COL[x.r]})"></i>${v=='pc'?`<u style="left:${UM/mx*100}%"></u>`:''}<b style="left:${v=='pc'&&x[v]<UM?Math.max(x[v],UM)/mx*100:x[v]/mx*100}%">${f(x[v])}</b></div></div>`).join('');
- $('bm').hidden=M.length<=12;$('bm').textContent=S.bm?'Ver solo las 12 primeras':`Ver las ${M.length} tareas con resultado`;
-}
-const HD=[['t','Tarea'],['d','Día'],['cl','Clientes'],['ct','Contactos'],['pc','% contacto'],['ng','Negocios'],['ci','% cierre'],['r','Resultado']];
-function table(X,A,fd){
- const k=S.o,Y=[...X].sort((a,b)=>(a[k]==null)-(b[k]==null)||(typeof a[k]=='string'?a[k].localeCompare(b[k],'es'):a[k]-b[k])*S.a||a.id-b.id),R=S.tm?Y:Y.slice(0,20);
- $('dt').textContent='Detalle de tareas'+(fd?' del '+fe(fd):' de '+MES);
- $('th').innerHTML=HD.map(([c,t])=>`<th class="${c=='t'?'name':''}" aria-sort="${c==k?S.a>0?'ascending':'descending':'none'}"><button data-c="${c}">${t}${c==k?S.a>0?' ↑':' ↓':''}</button></th>`).join('');
- $('tb').innerHTML=R.map(x=>`<tr><td class="name">${e(x.t)}</td><td>${+x.d.slice(8)} ${mes(x.d).slice(0,3)}</td><td>${n(x.cl)}</td><td>${n(x.ct)}</td><td>${p(x.pc)}</td><td>${n(x.ng)}</td><td>${p(x.ci)}</td><td class="r"><i style="background:var(--${COL[x.r]})"></i>${x.r}</td></tr>`).join('');
- $('tf').innerHTML=A.m?`<tr><td class="name">${tar(A.m)} con resultado</td><td></td><td>${n(A.mc)}</td><td>${n(A.ct)}</td><td>${p(A.pc)}</td><td>${n(A.ng)}</td><td>${p(A.ci)}</td><td></td></tr>`:'';
- $('tm').hidden=Y.length<=20;$('tm').textContent=S.tm?'Ver solo 20':`Ver las ${Y.length} tareas`;
-}
-const A0=agg(T),SR=DS.filter(d=>!T.some(x=>x.d==d&&x.ct!=null)).length;
-$('nt').innerHTML=[`<b>Fuente:</b> solo el archivo de tareas de contacto y negocios de ${MES}, con ${A0.n} tareas en ${DS.length} días.`,`<b>Sin dato:</b> ${A0.n-A0.m} tareas de ${SR} días no traen contactos ni negocios. No se cuentan como cero ni entran en los porcentajes.`,'<b>% de contacto:</b> contactos entre clientes de las tareas con resultado. Las tareas grandes pesan más que las pequeñas.','<b>% de cierre:</b> negocios entre contactos.','<b>Canal:</b> todas las tareas salen por marcador. El tablero muestra cantidades, sin costo.',`<b>Clientes:</b> un mismo cliente puede estar en varias tareas. La suma son registros cargados, no personas distintas.`,`<b>Resultado:</b> cumple si llega al umbral de ${n(UM)}\u00a0% que trae el archivo.`].map(x=>`<li>${x}</li>`).join('');
-for(const i of['fd','fc','fr'])$(i).onchange=draw;$('fq').oninput=draw;
-const press=()=>{for(const i of['sd','sb'])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v==S[i])};
-for(const i of['sd','sb'])$(i).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S[i]=b.dataset.v;press();draw()};
-for(const i of['bm','tm'])$(i).onclick=()=>{S[i]^=1;draw()};
-$('th').onclick=ev=>{const c=ev.target.closest('button')?.dataset.c;if(!c)return;if(S.o==c)S.a*=-1;else{S.o=c;S.a=c=='t'||c=='d'||c=='r'?1:-1}draw();$('th').querySelector(`[data-c=${c}]`).focus()};
-press();draw();
-const ro=new ResizeObserver(draw);ro.observe($('sv'));
+const llenaDia=()=>{const k=$('mes').value;$('di').innerHTML=op('','Todos')+[...new Set(X.filter(r=>r.d.slice(0,7)==k).map(r=>r.d))].sort().map(f=>op(f,+f.slice(8)+' de '+nom(f))).join('')};
+llenaDia();$('mes').onchange=()=>{llenaDia();draw()};for(const i of['ti','ca','di'])$(i).onchange=draw;$('q').oninput=draw;
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.v;for(const q of $('seg').children)q.setAttribute('aria-pressed',q==b);draw()};
+$('tc').tHead.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;asc=or==k?!asc:k=='c'||k=='d';or=k;draw();$('tc').tHead.querySelector(`[data-k=${k}]`).focus()};
+new ResizeObserver(draw).observe($('sv'));
 }</script></body></html>
